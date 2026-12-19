@@ -1,15 +1,22 @@
 # Evidências do laboratório
 
-Adicione aqui as capturas de tela que comprovam cada etapa do exercício.
+Quatro capturas foram recebidas e organizadas localmente. **Elas ainda não foram anexadas como arquivos binários ao GitHub.**
 
-Sugestão de nomes:
+## Capturas recebidas
 
-- `01-laboratorio-virtualbox.png`
-- `02-conectividade-ping.png`
-- `03-enumeracao-nmap.png`
-- `04-auditoria-ftp.png`
-- `05-dvwa-acesso.png`
-- `06-auditoria-smb.png`
-- `07-validacao-smbclient.png`
+| Nome planejado | Etapa | Situação |
+|---|---|---|
+| `04-auditoria-ftp.jpg` | Medusa / FTP | Recebida; upload pendente |
+| `05-dvwa-acesso.jpg` | Acesso à DVWA | Recebida; upload pendente |
+| `06-auditoria-smb.jpg` | Medusa / SMBNT | Recebida; upload pendente |
+| `07-validacao-smbclient.jpg` | Listagem SMB | Recebida; upload pendente |
 
-Antes de enviar, revise cada imagem e oculte senhas, cookies, tokens, nomes de usuário pessoais e informações de outras redes. Não inclua capturas que exponham credenciais em texto aberto.
+## Capturas ainda necessárias
+
+- `01-laboratorio-virtualbox.jpg` — VirtualBox com as VMs Kali e Metasploitable.
+- `02-conectividade-ping.jpg` — teste de conectividade entre as VMs.
+- `03-enumeracao-nmap.jpg` — saída do Nmap identificando serviços.
+
+## Observações
+
+Os valores visíveis nas capturas FTP e SMB foram declarados pelo responsável como credenciais fictícias de teste, usadas apenas no laboratório isolado. Não reutilize essas combinações em outros ambientes. Não publique cookies, tokens, credenciais reais ou arquivos de wordlists.
