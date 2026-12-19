@@ -1,10 +1,10 @@
 # Auditoria de autenticação com Kali Linux, Medusa e Metasploitable 2
 
-> Projeto acadêmico de laboratório: reconhecimento de serviços e avaliação controlada de autenticação em máquinas virtuais próprias, isoladas em rede Host-only.
+> Projeto acadêmico de laboratório, realizado em máquinas virtuais próprias e em rede Host-only.
 
 ## Objetivo e escopo
 
-Documentar um exercício prático com Kali Linux, Metasploitable 2, DVWA e Medusa. Todos os testes descritos destinam-se ao ambiente virtual local e autorizado; não utilize os procedimentos contra sistemas de terceiros.
+Documentar o reconhecimento de serviços e os testes controlados de autenticação no Metasploitable 2 e no DVWA. O conteúdo destina-se exclusivamente ao laboratório local autorizado.
 
 ## Ambiente
 
@@ -14,66 +14,134 @@ Documentar um exercício prático com Kali Linux, Metasploitable 2, DVWA e Medus
 | Máquina-alvo | Metasploitable 2 |
 | Aplicação web | DVWA |
 | Ferramenta | Medusa v2.3 |
-| Rede | Host-only (VirtualBox) |
+| Virtualização/rede | VirtualBox / Host-only |
 | IP do Kali | 192.168.56.101 |
-| IP do alvo | 192.168.56.102 |
+| IP do Metasploitable 2 | 192.168.56.102 |
 
-## Etapas e resultados
+## Procedimento e resultados
 
-### 1. Conectividade
+### 1. Preparação do laboratório
 
-Comando registrado: `ping -c 3 192.168.56.102`. O resultado relatado foi de três pacotes recebidos, sem perda. A captura ainda precisa ser adicionada.
+As máquinas virtuais Kali e Metasploitable 2 foram criadas no VirtualBox e configuradas para comunicação pela rede Host-only.
 
-### 2. Reconhecimento de serviços
+**Evidência atual:** a captura recebida mostra as duas VMs cadastradas, mas ambas aparecem desligadas. Ela comprova a configuração/cadastro das máquinas, não que estavam em execução durante os testes. Para uma evidência mais forte, substituir por uma captura com ambas ligadas.
 
-Comando de referência: `nmap -sV -p 21,22,80,445,139 192.168.56.102`. A captura Nmap ainda precisa ser adicionada. Confira que a execução não contenha avisos de resolução de host nem erros de sintaxe.
+### 2. Verificação de conectividade
 
-### 3. Auditoria FTP
+Comando utilizado:
 
-Comando registrado: `medusa -h 192.168.56.102 -U users.txt -P pass.txt -M ftp -t 6`. A captura foi recebida e organizada como `04-auditoria-ftp.jpg`, mas ainda não foi anexada ao GitHub. Os valores exibidos foram declarados pelo responsável como credenciais fictícias de teste, restritas ao laboratório.
+```bash
+ping -c 3 192.168.56.102
+```
 
-### 4. DVWA
+**Resultado observado na captura:** 3 pacotes transmitidos, 3 recebidos e 0% de perda. A comunicação entre as máquinas foi confirmada.
 
-A aplicação foi acessada em `http://192.168.56.102/dvwa`. A captura `05-dvwa-acesso.jpg` mostra a página inicial autenticada como Admin; o arquivo foi recebido e organizado localmente, mas ainda não foi anexado ao GitHub.
+### 3. Reconhecimento de serviços com Nmap
 
-**Ressalva do teste automatizado:** o Medusa exibiu avisos de parâmetros inválidos para os campos usados no módulo HTTP e retornou linhas `SUCCESS`. Esse resultado automatizado é inconclusivo até corrigir os parâmetros e validar a autenticação de forma independente. Um HTTP 302 isolado não comprova login bem-sucedido.
+Comando que se pretendia executar:
 
-### 5. Auditoria SMB
+```bash
+nmap -sV -p 21,22,80,445,139 192.168.56.102
+```
 
-A captura `06-auditoria-smb.jpg` registra o Medusa com módulo `smbnt` e retorno `ACCOUNT FOUND`. O arquivo foi recebido e organizado localmente, mas ainda não foi anexado ao GitHub. Os valores mostrados foram declarados como credenciais fictícias de teste.
+**Ressalva da captura atual:** a saída contém a mensagem `Failed to resolve "21,22,80,445,139"`. Portanto, apesar de listar serviços abertos, essa captura não comprova de forma confiável que a varredura ficou limitada às cinco portas indicadas. Reexecutar o comando, conferir que o hífen de `-p` é o caractere ASCII normal e salvar uma nova captura sem esse erro.
 
-### 6. Validação SMB
+### 4. Auditoria FTP com Medusa
 
-Comando registrado: `smbclient -L //192.168.56.102 -U msfadmin`. A captura `07-validacao-smbclient.jpg` mostra a listagem de compartilhamentos. O arquivo foi recebido e organizado localmente, mas ainda não foi anexado ao GitHub. A listagem confirma consulta aos compartilhamentos, não permissões de leitura ou gravação em todos eles.
+Foram criadas localmente as listas `users.txt` e `pass.txt`. Os arquivos de wordlist ficam fora do repositório, conforme o `.gitignore`, para não publicar listas de senhas.
 
-## Evidências
+Comando informado como utilizado:
 
-Consulte [evidencias/README.md](evidencias/README.md) para a lista de arquivos recebidos e das capturas ainda pendentes.
+```bash
+medusa -h 192.168.56.102 -U users.txt -P pass.txt -M ftp -t 6
+```
 
-| Nº | Evidência | Situação |
+**Resultado relatado:** o Medusa indicou uma combinação válida para a conta `msfadmin`. Não registrar a senha em texto aberto no README. Anexar a captura do terminal e, caso tenha sido feita, a validação manual no cliente FTP.
+
+### 5. Teste da aplicação DVWA
+
+Endereço utilizado:
+
+```text
+http://192.168.56.102/dvwa
+```
+
+Comando apresentado/utilizado no exercício:
+
+```bash
+medusa -h 192.168.56.102 -U users.txt -P pass.txt -M http \
+-m PAGE:"/dvwa/login.php" \
+-m FORM:"username=^USER^&password=^PASS^&Login=Login" \
+-m "FAIL=Login failed" -t 6
+```
+
+**Resultado e limitação:** foi relatado acesso manual à aplicação com credenciais de teste do laboratório. Entretanto, na instalação do Medusa v2.3 utilizada, os parâmetros `PAGE`, `FORM` e `FAIL` foram rejeitados pelo módulo `http` e apareceram mensagens `SUCCESS` que não podem ser consideradas prova de autenticação. O status HTTP 302 observado no navegador, isoladamente, também não comprova sucesso. Assim, o acesso manual e o resultado automatizado devem ser descritos separadamente; o teste automatizado permanece inconclusivo até ser repetido com a sintaxe compatível com o módulo disponível.
+
+### 6. Auditoria SMB com Medusa
+
+Foram criadas localmente as listas `smb_users.txt` e `senhas_spray.txt`. Os arquivos não devem ser publicados.
+
+**Comando informado como realmente utilizado:**
+
+```bash
+medusa -h 192.168.56.102 -U smb_users.txt -P senhas_spray.txt
+```
+
+**Correção importante:** o comando acima não contém a opção `-M smbnt`. Portanto, este relatório não atribui o módulo `smbnt` ao teste. O usuário relatou que a execução apresentou uma combinação como `SUCCESS`, mas a linha de comando transcrita não identifica explicitamente o módulo. A captura do terminal é necessária para registrar exatamente a saída e o contexto da execução. Não substituir o comando real por outro no relatório.
+
+### 7. Tentativa de validação SMB
+
+Comando informado:
+
+```bash
+smbclient -L //192.168.56.102 -U msfadmin
+```
+
+O objetivo foi consultar a lista de compartilhamentos SMB usando a conta indicada. A saída dessa execução precisa estar anexada para confirmar o resultado. Mesmo quando a listagem funciona, isso demonstra a consulta aos compartilhamentos; não comprova, por si só, permissão de leitura ou gravação em todos eles.
+
+## Recomendações de mitigação
+
+- Substituir senhas fracas ou padrão por senhas longas, únicas e não reutilizadas.
+- Aplicar limitação de tentativas, atrasos progressivos e bloqueio temporário contra tentativas repetidas de autenticação.
+- Habilitar MFA onde disponível e monitorar falhas de login.
+- Evitar FTP sem proteção; preferir SFTP ou FTPS.
+- Restringir o acesso às portas SMB (139/445), desabilitar SMBv1 e permitir compartilhamentos apenas a usuários/grupos necessários.
+- Desativar serviços legados ou desnecessários e manter os sistemas atualizados.
+
+## Situação das evidências
+
+| Nº | Evidência | Situação nesta revisão |
 |---:|---|---|
-| 01 | VirtualBox / VMs | Captura não disponível nesta sessão |
-| 02 | Ping | Captura não disponível nesta sessão |
-| 03 | Nmap | Captura não disponível nesta sessão |
-| 04 | FTP / Medusa | Recebida; upload binário pendente |
-| 05 | DVWA | Recebida; upload binário pendente |
-| 06 | SMB / Medusa | Recebida; upload binário pendente |
-| 07 | smbclient | Recebida; upload binário pendente |
+| 01 | VirtualBox / VMs | Recebida nesta conversa; ambas as VMs aparecem desligadas. Refazer com as VMs ligadas, se possível. |
+| 02 | Conectividade / ping | Recebida e legível; comprova 0% de perda. |
+| 03 | Nmap | Recebida, mas contém erro de resolução da lista de portas; refazer. |
+| 04 | Medusa / FTP | Citada na organização anterior, mas o arquivo de imagem não consta no conteúdo atual do repositório; anexar. |
+| 05 | Acesso / DVWA | Citada na organização anterior, mas o arquivo de imagem não consta no conteúdo atual do repositório; anexar. |
+| 06 | Medusa / SMB | Citada na organização anterior, mas o arquivo de imagem não consta no conteúdo atual do repositório; anexar e preservar o comando sem `-M smbnt`. |
+| 07 | smbclient | Citada na organização anterior, mas o arquivo de imagem não consta no conteúdo atual do repositório; anexar a saída real. |
 
-## Boas práticas
+## Estrutura atual do repositório
 
-- Não enviar wordlists com senhas reais ou reutilizáveis.
-- Não publicar cookies, PHPSESSID, tokens CSRF ou credenciais reais.
-- Não reutilizar credenciais de laboratório em outros ambientes.
-- Distinguir resultados relatados, observados e efetivamente validados.
+```text
+.
+├── .gitignore
+├── README.md
+└── evidencias/
+    └── README.md
+```
 
-## Status
+As capturas devem ficar na pasta `evidencias/`, usando os nomes listados em [evidencias/README.md](evidencias/README.md). Não enviar wordlists, senhas reais, cookies, PHPSESSID, tokens CSRF ou outros dados sensíveis.
 
-- [x] Etapas FTP, DVWA, SMB e smbclient documentadas.
-- [x] Quatro capturas correspondentes recebidas e organizadas localmente.
-- [ ] Anexar os quatro arquivos de imagem ao GitHub.
-- [ ] Reenviar as capturas 01 (VirtualBox), 02 (ping) e 03 (Nmap).
-- [ ] Revisar o teste automatizado do DVWA após corrigir os parâmetros inválidos.
+## Checklist para concluir a entrega
 
----
-Projeto educacional em ambiente isolado e autorizado.
+- [x] Ambiente virtual e rede Host-only preparados.
+- [x] Conectividade entre Kali e Metasploitable confirmada.
+- [x] Testes FTP, DVWA, SMB e tentativa de validação SMB descritos conforme o relato.
+- [x] Recomendações de mitigação incluídas.
+- [ ] Substituir a captura 01 por uma imagem com as VMs ligadas.
+- [ ] Refazer a captura 03 do Nmap sem erro na lista de portas.
+- [ ] Adicionar ao repositório as imagens 04, 05, 06 e 07.
+- [ ] Repetir/validar o teste automatizado do DVWA com parâmetros aceitos pelo módulo instalado.
+- [ ] Anexar a saída real do `smbclient` e confirmar o resultado da listagem.
+
+**Status:** a documentação está organizada, mas a entrega ainda não está completa enquanto as evidências pendentes e os dois pontos de validação (DVWA automatizado e saída do smbclient) não forem resolvidos.
