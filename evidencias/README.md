@@ -1,18 +1,19 @@
 # Evidências do laboratório
 
-As capturas são organizadas pela ordem em que as etapas foram realizadas. As imagens devem ser colocadas nesta pasta.
+As capturas são organizadas pela ordem em que as etapas foram realizadas. Os arquivos recebidos diretamente pelo GitHub são mantidos com o nome original até a etapa ser identificada, evitando classificar uma imagem incorretamente.
 
 ## Lista e situação
 
 | Arquivo | O que deve mostrar | Situação |
 |---|---|---|
-| `01-laboratorio-virtualbox.jpg` | VirtualBox com Kali e Metasploitable 2 ligados, preferencialmente com a rede Host-only identificável | A captura enviada mostra as duas VMs cadastradas, mas desligadas; substituir se possível |
-| `02-conectividade-ping.jpg` | `ping -c 3 192.168.56.102` com 3 respostas e 0% de perda | Captura recebida; legível |
-| `03-enumeracao-nmap.jpg` | Resultado do comando Nmap com as portas selecionadas e identificação de versões | Captura recebida, mas mostra `Failed to resolve "21,22,80,445,139"`; refazer |
-| `04-auditoria-ftp.jpg` | Comando real do Medusa no módulo FTP e resultado informado | Consta na organização anterior como recebida, mas o arquivo não está listado no conteúdo atual do repositório; reenviar/anexar |
-| `05-dvwa-acesso.jpg` | DVWA aberta após acesso, sem mostrar senha, cookie ou token | Consta na organização anterior como recebida, mas o arquivo não está listado no conteúdo atual do repositório; reenviar/anexar |
-| `06-auditoria-smb.jpg` | Comando SMB realmente utilizado e sua saída completa | Consta na organização anterior como recebida, mas o arquivo não está listado no conteúdo atual do repositório; reenviar/anexar |
-| `07-validacao-smbclient.jpg` | Comando `smbclient -L //192.168.56.102 -U msfadmin` e resultado efetivamente exibido | Consta na organização anterior como recebida, mas o arquivo não está listado no conteúdo atual do repositório; reenviar/anexar |
+| `IMG_20261219_014850.jpg` | Primeira imagem enviada diretamente ao repositório | **Recebida no GitHub**; confirmar qual etapa representa para renomear corretamente |
+| `01-laboratorio-virtualbox.jpg` | VirtualBox com Kali e Metasploitable 2 ligados, preferencialmente com a rede Host-only identificável | Captura anterior mostra as duas VMs cadastradas, mas desligadas; substituir se possível |
+| `02-conectividade-ping.jpg` | `ping -c 3 192.168.56.102` com 3 respostas e 0% de perda | Captura recebida na conversa; ainda não consta como arquivo separado no GitHub |
+| `03-enumeracao-nmap.jpg` | Resultado do comando Nmap com as portas selecionadas e identificação de versões | Captura corrigida recebida na conversa; ainda não consta como arquivo separado no GitHub |
+| `04-auditoria-ftp.jpg` | Comando real do Medusa no módulo FTP e resultado informado | Captura recebida na conversa; ainda não consta como arquivo separado no GitHub |
+| `05-dvwa-acesso.jpg` | DVWA aberta após acesso, sem mostrar senha, cookie ou token | Captura recebida na conversa; ainda não consta como arquivo separado no GitHub |
+| `06-auditoria-smb.jpg` | Comando SMB realmente utilizado e sua saída completa | Captura recebida na conversa; ainda não consta como arquivo separado no GitHub |
+| `07-validacao-smbclient.jpg` | Comando `smbclient -L //192.168.56.102 -U msfadmin` e resultado efetivamente exibido | Captura recebida na conversa; ainda não consta como arquivo separado no GitHub |
 
 ## Cuidados antes de publicar
 
