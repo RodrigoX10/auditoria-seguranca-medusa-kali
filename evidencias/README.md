@@ -1,25 +1,19 @@
 # Evidências do laboratório
 
-Índice das capturas do desafio de auditoria em ambiente de laboratório.
+Índice das capturas recebidas para o desafio de auditoria em ambiente de laboratório.
 
-## Lista de evidências
+## Lista e situação
 
-| Arquivo | Descrição |
-|---|---|
-| `IMG_20261219_014850.jpg` | 1ª captura do terminal Kali. |
-| `01-laboratorio-virtualbox.jpg` | Laboratório no VirtualBox: Kali e Metasploitable 2. |
-| `02-conectividade-ping.jpg` | Teste de conectividade com 0% de perda. |
-| `03-enumeracao-nmap.jpg` | Identificação de portas e serviços com Nmap. |
-| `04-auditoria-ftp.jpg` | Teste de autenticação FTP com Medusa. |
-| `05-dvwa-acesso.jpg` | Acesso à aplicação DVWA. |
-| `06-auditoria-smb.jpg` | Teste de autenticação SMB com Medusa. |
-| `07-validacao-smbclient.jpg` | Listagem dos compartilhamentos com smbclient. |
-
-## Situação dos arquivos
-
-- **Recebido no GitHub:** `IMG_20261219_014850.jpg` (1ª captura do terminal Kali).
-- **Capturas ainda aguardadas no GitHub:** as sete evidências listadas acima, exceto a primeira.
-- A captura antiga do VirtualBox mostrava as máquinas cadastradas, mas desligadas. Para comprovar o laboratório em execução, prefira uma imagem com Kali e Metasploitable 2 ligadas.
+| Etapa | Arquivo | Evidência | Situação |
+|---:|---|---|---|
+| Complementar | `IMG_20261219_014850.jpg` | Primeira captura do terminal Kali | **Publicada no GitHub** |
+| 01 | `01-laboratorio-virtualbox.jpg` | Cadastro/configuração das VMs Kali e Metasploitable 2 | Aguardando envio ao GitHub; a captura anterior mostra as máquinas desligadas |
+| 02 | `02-conectividade-ping.jpg` | `ping -c 3 192.168.56.102`, com 3 respostas e 0% de perda | **Publicada no GitHub** |
+| 03 | `03-enumeracao-nmap.jpg` | Identificação de serviços e portas com Nmap | **Publicada no GitHub** |
+| 04 | `04-auditoria-ftp.jpg` | Teste FTP com Medusa | Aguardando envio ao GitHub |
+| 05 | `05-dvwa-acesso.jpg` | Acesso à aplicação DVWA | Aguardando envio ao GitHub |
+| 06 | `06-auditoria-smb.jpg` | Teste SMB com Medusa | Aguardando envio ao GitHub |
+| 07 | `07-validacao-smbclient.jpg` | Listagem dos compartilhamentos com smbclient | Aguardando envio ao GitHub |
 
 ## Cuidados antes de publicar
 
@@ -31,7 +25,10 @@
 
 ## Observações técnicas
 
+- **Ping:** a captura mostra três respostas e nenhuma perda de pacotes.
+- **Nmap:** a nova captura usa a sintaxe correta e mostra o host ativo, com FTP, SSH, HTTP e SMB identificados.
 - **FTP:** comando registrado: `medusa -h 192.168.56.102 -U users.txt -P pass.txt -M ftp -t 6`.
-- **DVWA:** a tentativa com o módulo `http` e os parâmetros `PAGE`, `FORM` e `FAIL` apresentou avisos de parâmetros inválidos. Não trate mensagens `SUCCESS` como confirmação automatizada.
+- **DVWA:** a tentativa anterior com o módulo `http` e parâmetros `PAGE`, `FORM` e `FAIL` apresentou avisos de parâmetros inválidos. Não trate mensagens `SUCCESS` como confirmação automatizada.
 - **SMB:** o comando informado foi `medusa -h 192.168.56.102 -U smb_users.txt -P senhas_spray.txt`.
-- **Validação SMB:** a saída do `smbclient` deve mostrar a listagem real dos compartilhamentos acessíveis à conta de teste.
+- **Validação SMB:** a saída do `smbclient` deve mostrar a listagem real dos compartilhamentos acessíveis à conta testada.
+
